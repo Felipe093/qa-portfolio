@@ -1,15 +1,15 @@
-# TC006 — Checkout flow completo (happy path)
+# TC006 — Full checkout flow (happy path)
 
-**Precondición:** Hay al menos 1 producto en el carrito.
-**Pasos:**
-1. Ir a "Cart"
-2. Click en "Place Order"
-3. Llenar el formulario del modal: Name, Country, City, Credit Card, Month, Year
-4. Click en "Purchase"
+**Precondition:** At least 1 product is in the cart.
+**Steps:**
+1. Go to "Cart"
+2. Click "Place Order"
+3. Fill out the modal form: Name, Country, City, Credit Card, Month, Year
+4. Click "Purchase"
 
-**Resultado esperado:** Aparece un modal de confirmación con mensaje de agradecimiento, ID de la orden, monto y fecha. Al cerrarlo, el carrito queda vacío.
-**Resultado actual:** El modal de confirmación apareció correctamente ("Thank you for your purchase!", Id 6721624, Amount 360 USD, Name/fecha correctos). Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/complete_purchase.webp`. Nota: el happy path en sí funciona — el problema de validación de datos se documenta aparte en [[BUG003]]/[[BUG006]].
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** A confirmation modal appears with a thank-you message, order ID, amount and date. After closing it, the cart is empty.
+**Actual result:** The confirmation modal appeared correctly ("Thank you for your purchase!", Id 6721624, Amount 360 USD, correct Name/date). Evidence: `FELIPEWEB/assets/qa_assets/demoblaze/complete_purchase.webp`. Note: the happy path itself works — the data validation issue is documented separately in [[BUG003]]/[[BUG006]].
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
 
-**Nota de diseño (State Transition):** cierre del flujo carrito vacío → con producto → checkout → confirmación, iniciado en TC004.
+**Design note (State Transition):** closes the empty cart → with product → checkout → confirmation flow started in TC004.

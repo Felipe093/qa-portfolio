@@ -1,17 +1,17 @@
 # QA Portfolio — Felipe Herrera
 
-UX/UI Designer en transición a QA Manual, con background en auditoría web (Herbalife) y QA Testing BootCamp activo. Este repo documenta testing manual real sobre aplicaciones públicas mientras completo el bootcamp y construyo hacia automatización.
+UX/UI Designer transitioning into Manual QA, with a background in web auditing (Herbalife) and an active QA Testing BootCamp. This repo documents real manual testing on public applications while I complete the bootcamp and work toward automation.
 
-Sitio: [felipeherrera.app](https://felipeherrera.app) · CV y contacto en el sitio.
+Site: [felipeherrera.app](https://felipeherrera.app) · CV and contact on the site.
 
-## Contenido
+## Contents
 
-- `test-cases/` — 10 casos de prueba en formato estándar sobre [DemoBlaze](https://www.demoblaze.com/) (login, catálogo, carrito, checkout)
-- `bug-reports/` — bugs documentados con pasos de reproducción, severidad y prioridad
-- `postman/` — colección de API testing (próximamente)
-- `sql/` — queries de validación de datos (próximamente)
-- `automation/` — framework Playwright + Python (próximamente, Fase 5 del roadmap)
+- `test-cases/` — 10 test cases in a standard format on [DemoBlaze](https://www.demoblaze.com/) (login, catalog, cart, checkout)
+- `bug-reports/` — bugs documented with reproduction steps, severity and priority
+- `postman/` — API testing collection (coming soon)
+- `sql/` — data validation queries (coming soon)
+- `automation/` — Playwright + Python framework (coming soon, Phase 5 of the roadmap)
 
-## Stack de testing usado
+## Testing stack used
 
-Manual testing (black-box: equivalence partitioning, boundary value analysis), documentación de bugs con severidad/prioridad, Postman para API testing. En desarrollo activo: SQL, Python, Playwright.
+Manual testing (black-box: equivalence partitioning, boundary value analysis), bug documentation with severity/priority, Postman for API testing. In active development: SQL, Python, Playwright.

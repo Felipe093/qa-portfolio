@@ -1,15 +1,15 @@
-# TC010 — Total del carrito correcto con múltiples productos
+# TC010 — Correct cart total with multiple products
 
-**Precondición:** Ninguna.
-**Pasos:**
-1. Agregar 2-3 productos distintos al carrito (con precios conocidos, ej. desde el catálogo)
-2. Ir a "Cart"
-3. Sumar manualmente los precios individuales mostrados en la tabla
-4. Comparar contra el total mostrado al pie de la tabla
+**Precondition:** None.
+**Steps:**
+1. Add 2-3 different products to the cart (with known prices, e.g. from the catalog)
+2. Go to "Cart"
+3. Manually add up the individual prices shown in the table
+4. Compare against the total shown at the bottom of the table
 
-**Resultado esperado:** El total mostrado debe ser exactamente la suma de los precios individuales de cada producto en el carrito.
-**Resultado actual:** Con 6 productos en el carrito (230+790+650+790+790+790), el total mostrado fue 4040 — suma correcta. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/add_many_products.webp`. Nota: este mismo screenshot es la evidencia de [[BUG004]] (los 2 productos repetidos aparecen como filas separadas, no consolidadas).
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The total shown must be exactly the sum of the individual prices of each product in the cart.
+**Actual result:** With 6 products in the cart (230+790+650+790+790+790), the total shown was 4040 — correct sum. Evidence: `FELIPEWEB/assets/qa_assets/demoblaze/add_many_products.webp`. Note: this same screenshot is the evidence for [[BUG004]] (the 2 repeated products appear as separate rows, not consolidated).
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
 
-**Nota de diseño (Boundary Value Analysis):** caso con "varios" productos (2-3), complementa TC004 que cubre el caso de 1 solo producto — cubre el grupo de equivalencia "carrito con múltiples ítems" donde errores de suma son más probables de aparecer.
+**Design note (Boundary Value Analysis):** case with "several" products (2-3), complements TC004 which covers the single-product case — covers the "cart with multiple items" equivalence group, where sum errors are more likely to appear.

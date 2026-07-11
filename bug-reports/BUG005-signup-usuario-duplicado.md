@@ -1,14 +1,14 @@
-# BUG005 — [Sign up] Registro con username ya existente — mensaje de error poco claro
+# BUG005 — [Sign up] Signing up with an existing username — unclear error message
 
-**❌ NO REPRODUCIDO (2026-07-10)** — el sistema sí avisa claramente que el usuario ya existe/está registrado al intentar hacer signup con un username duplicado.
+**❌ NOT REPRODUCED (2026-07-10)** — the system clearly notifies that the user already exists/is registered when attempting signup with a duplicate username.
 
-**Ambiente:** Chrome (última versión), Windows 11, demoblaze.com
-**Pasos para reproducir:**
-1. Click en "Sign up"
-2. Ingresar un username que ya se usó antes (ej. el mismo de TC001) + cualquier password
-3. Click en "Sign up" dentro del modal
+**Environment:** Chrome (latest version), Windows 11, demoblaze.com
+**Steps to reproduce:**
+1. Click "Sign up"
+2. Enter a username already used before (e.g. the same one from TC001) + any password
+3. Click "Sign up" inside the modal
 
-**Resultado actual:** El sistema muestra un aviso indicando que el usuario ya está registrado. La hipótesis original (mensaje poco claro) no se confirmó.
-**Resultado esperado:** El sistema debería avisar que el usuario ya existe. (cumplido)
-**Severidad:** N/A — no reproducido
-**Prioridad:** N/A
+**Actual result:** The system shows a notice indicating the user is already registered. The original hypothesis (unclear message) was not confirmed.
+**Expected result:** The system should notify that the user already exists. (met)
+**Severity:** N/A — not reproduced
+**Priority:** N/A

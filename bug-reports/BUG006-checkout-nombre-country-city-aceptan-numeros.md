@@ -1,16 +1,16 @@
-# BUG006 — [Checkout] Name, Country y City aceptan valores numéricos
+# BUG006 — [Checkout] Name, Country and City accept numeric values
 
-**✅ CONFIRMADO (2026-07-10) por Felipe en demoblaze.com.**
+**✅ CONFIRMED (2026-07-10) by Felipe on demoblaze.com.**
 
-**Ambiente:** Chrome (última versión), Windows 11, demoblaze.com
-**Pasos para reproducir:**
-1. Agregar 1 producto al carrito
+**Environment:** Chrome (latest version), Windows 11, demoblaze.com
+**Steps to reproduce:**
+1. Add 1 product to the cart
 2. "Cart" → "Place Order"
-3. En "Name" escribir solo números (ej. "4545456")
-4. Click en "Purchase"
+3. Type only numbers into "Name" (e.g. "4545456")
+4. Click "Purchase"
 
-**Resultado actual:** El sistema acepta números en el campo "Name" (y no hay ninguna restricción visible tampoco en "Country"/"City") y procesa la compra sin error, generando una orden con un nombre que no es un nombre real.
-**Resultado esperado:** "Name", "Country" y "City" deberían rechazar valores puramente numéricos o al menos advertir que el formato es inválido.
-**Severidad:** Low/Medium — no rompe la compra, pero permite datos de orden inconsistentes (mismo patrón raíz que [[BUG003]]: ningún campo del formulario de checkout valida tipo de dato).
-**Prioridad:** Medium
-**Evidencia:** `FELIPEWEB/assets/qa_assets/demoblaze/error_letters_in_credit_card.webp` (mismo screenshot muestra "Name: 4545456")
+**Actual result:** The system accepts numbers in the "Name" field (and there's no visible restriction on "Country"/"City" either) and processes the purchase with no error, generating an order with a name that isn't a real name.
+**Expected result:** "Name", "Country" and "City" should reject purely numeric values or at least warn that the format is invalid.
+**Severity:** Low/Medium — doesn't break the purchase, but allows inconsistent order data (same root pattern as [[BUG003]]: no checkout form field validates data type).
+**Priority:** Medium
+**Evidence:** `FELIPEWEB/assets/qa_assets/demoblaze/error_letters_in_credit_card.webp` (same screenshot shows "Name: 4545456")

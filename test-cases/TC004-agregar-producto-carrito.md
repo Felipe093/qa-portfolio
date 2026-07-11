@@ -1,16 +1,16 @@
-# TC004 — Agregar producto al carrito
+# TC004 — Add product to cart
 
-**Precondición:** Ninguna (agregar al carrito no requiere login en DemoBlaze).
-**Pasos:**
-1. Ir a demoblaze.com
-2. Click en cualquier producto del catálogo (ej. una laptop)
-3. En la página de detalle, click en "Add to cart"
-4. Aceptar el alert de confirmación del navegador
-5. Ir a "Cart" (menú superior)
+**Precondition:** None (adding to cart doesn't require login on DemoBlaze).
+**Steps:**
+1. Go to demoblaze.com
+2. Click any product in the catalog (e.g. a laptop)
+3. On the detail page, click "Add to cart"
+4. Accept the browser's confirmation alert
+5. Go to "Cart" (top menu)
 
-**Resultado esperado:** El producto agregado aparece listado en la página del carrito, con nombre y precio correctos.
-**Resultado actual:** El sistema mostró el alert "Product added." y el producto (Samsung galaxy s6, $360) apareció correctamente en el carrito. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/add_product.webp`
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The added product appears listed on the cart page, with the correct name and price.
+**Actual result:** The system showed the alert "Product added." and the product (Samsung galaxy s6, $360) appeared correctly in the cart. Evidence: `FELIPEWEB/assets/qa_assets/demoblaze/add_product.webp`
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
 
-**Nota de diseño (State Transition):** primer paso del flujo carrito vacío → con producto → checkout, que se completa en TC010.
+**Design note (State Transition):** first step of the empty cart → with product → checkout flow, completed in TC010.

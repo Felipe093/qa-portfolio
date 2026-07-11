@@ -1,16 +1,16 @@
-# BUG004 — [Carrito] Agregar el mismo producto dos veces crea filas duplicadas en vez de sumar cantidad
+# BUG004 — [Cart] Adding the same product twice creates duplicate rows instead of adding quantity
 
-**✅ CONFIRMADO (2026-07-10) por Felipe en demoblaze.com.**
+**✅ CONFIRMED (2026-07-10) by Felipe on demoblaze.com.**
 
-**Ambiente:** Chrome (última versión), Windows 11, demoblaze.com
-**Pasos para reproducir:**
-1. Entrar al detalle de un producto (ej. "Iphone 6 32gb")
-2. Click en "Add to cart"
-3. Volver al mismo producto y click en "Add to cart" otra vez
-4. Ir a "Cart"
+**Environment:** Chrome (latest version), Windows 11, demoblaze.com
+**Steps to reproduce:**
+1. Open a product's detail page (e.g. "Iphone 6 32gb")
+2. Click "Add to cart"
+3. Go back to the same product and click "Add to cart" again
+4. Go to "Cart"
 
-**Resultado actual:** Confirmado — el carrito muestra "Iphone 6 32gb" en dos filas separadas (790 c/u) y "Sony vaio i5" también en dos filas separadas (790 c/u), en vez de una sola fila con cantidad 2. El total sí suma correctamente (4040), solo la presentación no consolida.
-**Resultado esperado:** A discutir si el comportamiento correcto es consolidar en una fila con cantidad, o si 2 filas separadas es aceptable para este tipo de tienda — documentado como observación real, no bloquea la compra.
-**Severidad:** Low — es un tema de UX/presentación, no de funcionalidad rota (el total es correcto).
-**Prioridad:** Low
-**Evidencia:** `FELIPEWEB/assets/qa_assets/demoblaze/add_many_products.webp`
+**Actual result:** Confirmed — the cart shows "Iphone 6 32gb" in two separate rows ($790 each) and "Sony vaio i5" also in two separate rows ($790 each), instead of a single row with quantity 2. The total does add up correctly (4040), only the presentation doesn't consolidate.
+**Expected result:** Open to discussion whether the correct behavior is to consolidate into one row with a quantity, or if 2 separate rows is acceptable for this type of store — documented as a real observation, doesn't block the purchase.
+**Severity:** Low — it's a UX/presentation issue, not broken functionality (the total is correct).
+**Priority:** Low
+**Evidence:** `FELIPEWEB/assets/qa_assets/demoblaze/add_many_products.webp`

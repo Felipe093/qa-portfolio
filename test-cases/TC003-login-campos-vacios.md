@@ -1,15 +1,15 @@
-# TC003 — Login con campos vacíos
+# TC003 — Login with empty fields
 
-**Precondición:** Ninguna (no requiere usuario previo).
-**Pasos:**
-1. Ir a demoblaze.com
-2. Click en "Log in"
-3. Dejar username y password vacíos
-4. Click en "Log in"
+**Precondition:** None (no prior user required).
+**Steps:**
+1. Go to demoblaze.com
+2. Click "Log in"
+3. Leave username and password empty
+4. Click "Log in"
 
-**Resultado esperado:** El sistema no procesa el login y muestra una validación indicando que los campos son obligatorios (o al menos no permite continuar sin datos).
-**Resultado actual:** El sistema mostró el alert "Please fill out Username and Password." y no procesó el login. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/blank_user_password.webp`
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The system does not process the login and shows a validation indicating the fields are required (or at least doesn't allow continuing without data).
+**Actual result:** The system showed the alert "Please fill out Username and Password." and did not process the login. Evidence: `FELIPEWEB/assets/qa_assets/demoblaze/blank_user_password.webp`
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
 
-**Nota de diseño (Boundary Value Analysis):** caso límite del campo vacío — el valor "mínimo" posible de input. Complementa TC001 (input válido) y TC002 (input inválido pero presente).
+**Design note (Boundary Value Analysis):** edge case of the empty field — the "minimum" possible input value. Complements TC001 (valid input) and TC002 (invalid but present input).

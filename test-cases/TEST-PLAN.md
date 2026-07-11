@@ -1,28 +1,28 @@
 # Test Plan — DemoBlaze
 
-**App bajo prueba:** [demoblaze.com](https://www.demoblaze.com/) — tienda online demo (Selenium/QA practice site, sin datos ni pagos reales)
-**Tipo de testing:** Manual, funcional, black-box
+**App under test:** [demoblaze.com](https://www.demoblaze.com/) — demo online store (Selenium/QA practice site, no real data or payments)
+**Testing type:** Manual, functional, black-box
 
-## Scope — qué se cubre
+## Scope — what's covered
 
-- Login (credenciales válidas, inválidas, campos vacíos)
-- Catálogo: navegación y búsqueda de productos
-- Carrito: agregar, eliminar, verificar total
-- Checkout: flujo completo de compra (happy path)
+- Login (valid credentials, invalid, empty fields)
+- Catalog: product navigation and browsing
+- Cart: add, remove, verify total
+- Checkout: full purchase flow (happy path)
 
-## Fuera de scope
+## Out of scope
 
-- Pagos reales (la app no procesa pagos reales, es un mock)
-- Performance / carga
-- Compatibilidad cross-browser (se prueba solo en Chrome para esta ronda)
-- Accesibilidad (auditoría separada, no cubierta en esta ronda)
+- Real payments (the app doesn't process real payments, it's a mock)
+- Performance / load
+- Cross-browser compatibility (tested only in Chrome this round)
+- Accessibility (separate audit, not covered this round)
 
-## Técnicas de diseño aplicadas
+## Design techniques applied
 
-- **Equivalence Partitioning:** credenciales válidas vs. inválidas como grupos, sin repetir variantes redundantes dentro del mismo grupo
-- **Boundary Value Analysis:** cantidad de productos en carrito (0, 1, varios)
-- **State Transition:** carrito vacío → con producto → checkout → confirmación
+- **Equivalence Partitioning:** valid vs. invalid credentials as groups, without repeating redundant variants within the same group
+- **Boundary Value Analysis:** number of products in cart (0, 1, several)
+- **State Transition:** empty cart → with product → checkout → confirmation
 
-## Ambiente
+## Environment
 
-Chrome (última versión estable), Windows 11, sin extensiones de bloqueo activas.
+Chrome (latest stable version), Windows 11, no blocking extensions active.

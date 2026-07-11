@@ -1,15 +1,15 @@
-# BUG007 — [Checkout] El sistema permite completar una compra con el carrito vacío (Total: 0 USD)
+# BUG007 — [Checkout] The system allows completing a purchase with an empty cart (Total: 0 USD)
 
-**✅ CONFIRMADO (2026-07-10) por Felipe en demoblaze.com.**
+**✅ CONFIRMED (2026-07-10) by Felipe on demoblaze.com.**
 
-**Ambiente:** Chrome (última versión), Windows 11, demoblaze.com
-**Pasos para reproducir:**
-1. Sin agregar ningún producto al carrito, llegar al modal "Place Order" (o vaciar el carrito antes de hacer Place Order)
-2. Llenar el formulario con cualquier dato
-3. Click en "Purchase"
+**Environment:** Chrome (latest version), Windows 11, demoblaze.com
+**Steps to reproduce:**
+1. Without adding any product to the cart, reach the "Place Order" modal (or empty the cart before doing Place Order)
+2. Fill the form with any data
+3. Click "Purchase"
 
-**Resultado actual:** El sistema procesa la orden igual y muestra el modal de confirmación "Thank you for your purchase!" con un ID de orden real generado, pero "Amount: 0 USD" — no hay validación de que el carrito tenga al menos un producto antes de permitir el checkout.
-**Resultado esperado:** El sistema debería bloquear el acceso a "Place Order" (o al botón "Purchase") cuando el carrito está vacío, o al menos no generar un ID de orden válido con monto $0.
-**Severidad:** High — es un fallo de lógica de negocio central: permite "comprar" sin comprar nada, lo cual en un sistema real generaría órdenes fantasma.
-**Prioridad:** High
-**Evidencia:** `FELIPEWEB/assets/qa_assets/demoblaze/error_purchase_with_0_articles_in_cart.webp`
+**Actual result:** The system processes the order anyway and shows the "Thank you for your purchase!" confirmation modal with a real order ID generated, but "Amount: 0 USD" — there's no validation that the cart has at least one product before allowing checkout.
+**Expected result:** The system should block access to "Place Order" (or the "Purchase" button) when the cart is empty, or at least not generate a valid order ID with a $0 amount.
+**Severity:** High — this is a core business logic failure: it allows "purchasing" without buying anything, which in a real system would generate phantom orders.
+**Priority:** High
+**Evidence:** `FELIPEWEB/assets/qa_assets/demoblaze/error_purchase_with_0_articles_in_cart.webp`

@@ -1,14 +1,14 @@
-# TC007 — Checkout con campos obligatorios vacíos
+# TC007 — Checkout with required fields empty
 
-**Precondición:** Hay al menos 1 producto en el carrito.
-**Pasos:**
-1. Ir a "Cart" → "Place Order"
-2. Dejar todos los campos del modal vacíos (Name, Country, City, Credit Card, Month, Year)
-3. Click en "Purchase"
+**Precondition:** At least 1 product is in the cart.
+**Steps:**
+1. Go to "Cart" → "Place Order"
+2. Leave all modal fields empty (Name, Country, City, Credit Card, Month, Year)
+3. Click "Purchase"
 
-**Resultado esperado:** El sistema no debería procesar la compra sin datos mínimos (al menos Name y Credit Card), y debería mostrar alguna validación.
-**Resultado actual:** El sistema mostró el alert "Please fill out Name and Creditcard." y bloqueó la compra. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/purchase_blank_spaces.webp`. Nota: solo confirma validación de Name/Credit Card — no se aisló si Country/City/Month/Year vacíos también bloquean.
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The system should not process the purchase without minimum data (at least Name and Credit Card), and should show some validation.
+**Actual result:** The system showed the alert "Please fill out Name and Creditcard." and blocked the purchase. Evidence: `FELIPEWEB/assets/qa_assets/demoblaze/purchase_blank_spaces.webp`. Note: this only confirms validation of Name/Credit Card — it wasn't isolated whether empty Country/City/Month/Year also block.
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
 
-**Nota de diseño (Boundary Value Analysis):** caso límite del formulario de checkout — el valor "mínimo" posible de input, complementa el happy path de TC006.
+**Design note (Boundary Value Analysis):** edge case of the checkout form — the "minimum" possible input value, complements the TC006 happy path.

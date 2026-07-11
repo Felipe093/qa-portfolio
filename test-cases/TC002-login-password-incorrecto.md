@@ -1,15 +1,15 @@
-# TC002 — Login con password incorrecto
+# TC002 — Login with incorrect password
 
-**Precondición:** Existe un usuario registrado con username conocido.
-**Pasos:**
-1. Ir a demoblaze.com
-2. Click en "Log in"
-3. Ingresar el username válido y un password incorrecto
-4. Click en "Log in"
+**Precondition:** A user is registered with a known username.
+**Steps:**
+1. Go to demoblaze.com
+2. Click "Log in"
+3. Enter the valid username and an incorrect password
+4. Click "Log in"
 
-**Resultado esperado:** El sistema rechaza el login y muestra un mensaje de error claro (ej. "Wrong password" o similar). El usuario NO queda autenticado y el menú superior sigue mostrando "Log in"/"Sign up".
-**Resultado actual:** El sistema mostró el alert "Wrong password." y no autenticó al usuario. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/wrong_password.webp`
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The system rejects the login and shows a clear error message (e.g. "Wrong password" or similar). The user is NOT authenticated and the top menu still shows "Log in"/"Sign up".
+**Actual result:** The system showed the alert "Wrong password." and did not authenticate the user. Evidence: `FELIPEWEB/assets/qa_assets/demoblaze/wrong_password.webp`
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
 
-**Nota de diseño (Equivalence Partitioning):** este caso cubre el grupo "credenciales inválidas — password incorrecto". No se repite con "username incorrecto" porque cae en el mismo grupo de equivalencia (login rechazado); ese caso se documenta solo si el sistema da un mensaje de error *diferente* que valga la pena distinguir.
+**Design note (Equivalence Partitioning):** this case covers the "invalid credentials — wrong password" group. It isn't repeated with "wrong username" since that falls in the same equivalence group (login rejected); that case is only documented if the system gives a *different* error message worth distinguishing.

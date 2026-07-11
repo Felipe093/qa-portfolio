@@ -1,16 +1,15 @@
-# BUG001 — [Carrito] Total no se actualiza al eliminar un producto
+# BUG001 — [Cart] Total doesn't update when removing a product
 
-**❌ NO REPRODUCIDO (2026-07-10)** — al ejecutar TC005, el producto desaparece de la tabla del carrito correctamente al eliminarlo (sin necesidad de recargar). No se reportó ningún problema con el total al hacerlo.
+**❌ NOT REPRODUCED (2026-07-10)** — while executing TC005, the product was correctly removed from the cart table (no reload needed). No issue was observed with the total when doing so.
 
-**Ambiente:** Chrome (última versión), Windows 11, demoblaze.com
-**Pasos para reproducir:**
-1. Agregar 2 productos al carrito
-2. Ir a "Cart" — verificar que el total sea la suma de ambos
-3. Click en "Delete" en uno de los productos
-4. Observar el total SIN recargar la página manualmente
+**Environment:** Chrome (latest version), Windows 11, demoblaze.com
+**Steps to reproduce:**
+1. Add 2 products to the cart
+2. Go to "Cart" — verify the total is the sum of both
+3. Click "Delete" on one of the products
+4. Observe the total WITHOUT manually reloading the page
 
-**Resultado actual:** _(a confirmar — la hipótesis es que el total no se recalcula automáticamente tras el delete, o tarda en reflejarse)_
-**Resultado esperado:** El total debe actualizarse inmediatamente para reflejar solo los productos restantes.
-**Severidad:** _(a definir tras confirmar — probablemente Medium: no bloquea la compra pero muestra info incorrecta)_
-**Prioridad:** _(a definir)_
-**Evidencia:** _(agregar screenshot antes/después al confirmar)_
+**Actual result:** Not reproduced — the product is removed correctly and no issue with the total was observed.
+**Expected result:** The total should update immediately to reflect only the remaining products.
+**Severity:** N/A — not reproduced
+**Priority:** N/A

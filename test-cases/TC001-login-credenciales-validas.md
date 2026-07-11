@@ -1,13 +1,13 @@
-# TC001 — Login con credenciales válidas
+# TC001 — Login with valid credentials
 
-**Precondición:** Existe un usuario registrado en el sistema (Sign up previo con username/password).
-**Pasos:**
-1. Ir a demoblaze.com
-2. Click en "Log in" (menú superior)
-3. Ingresar username y password válidos en el modal
-4. Click en el botón "Log in" del modal
+**Precondition:** A user is registered in the system (prior Sign up with username/password).
+**Steps:**
+1. Go to demoblaze.com
+2. Click "Log in" (top menu)
+3. Enter valid username and password in the modal
+4. Click the "Log in" button in the modal
 
-**Resultado esperado:** El modal se cierra, el usuario queda autenticado y el menú superior cambia "Log in"/"Sign up" por "Welcome [username]" + aparece la opción "Log out".
-**Resultado actual:** El login funcionó correctamente — el menú superior mostró "Welcome fherrera0" y las opciones "Cart"/"Log out" en pantallas posteriores (evidencia indirecta vía screenshots de carrito).
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The modal closes, the user is authenticated, and the top menu switches "Log in"/"Sign up" to "Welcome [username]" + a "Log out" option appears.
+**Actual result:** Login worked correctly — the top menu showed "Welcome fherrera0" and the "Cart"/"Log out" options in later screens (indirect evidence via cart screenshots).
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)

@@ -1,12 +1,12 @@
-# TC005 — Eliminar producto del carrito
+# TC005 — Remove product from cart
 
-**Precondición:** Hay al menos 1 producto agregado al carrito (ver TC004).
-**Pasos:**
-1. Ir a "Cart"
-2. Localizar el producto agregado en la tabla
-3. Click en "Delete" en la fila del producto
+**Precondition:** At least 1 product has been added to the cart (see TC004).
+**Steps:**
+1. Go to "Cart"
+2. Locate the added product in the table
+3. Click "Delete" on the product's row
 
-**Resultado esperado:** El producto desaparece de la tabla del carrito sin recargar toda la página, y el total se actualiza a $0 (o resta el precio del producto eliminado si había más de uno).
-**Resultado actual:** El producto desaparece de la tabla del carrito sin recargar la página. No hay ninguna notificación/alert al eliminar (a diferencia de "Add to cart" que sí muestra "Product added.") — el producto simplemente desaparece.
-**Estado:** Pass
-**Severidad:** N/A (solo aplica a bugs)
+**Expected result:** The product disappears from the cart table without reloading the whole page, and the total updates to $0 (or subtracts the deleted product's price if there was more than one).
+**Actual result:** The product disappears from the cart table without reloading the page. There is no notification/alert on removal (unlike "Add to cart" which does show "Product added.") — the product simply disappears.
+**Status:** Pass
+**Severity:** N/A (only applies to bugs)
