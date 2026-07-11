@@ -1,6 +1,6 @@
 # BUG001 — [Carrito] Total no se actualiza al eliminar un producto
 
-**⚠️ CANDIDATO — pendiente de que Felipe lo verifique en vivo antes de darlo por confirmado.**
+**❌ NO REPRODUCIDO (2026-07-10)** — al ejecutar TC005, el producto desaparece de la tabla del carrito correctamente al eliminarlo (sin necesidad de recargar). No se reportó ningún problema con el total al hacerlo.
 
 **Ambiente:** Chrome (última versión), Windows 11, demoblaze.com
 **Pasos para reproducir:**

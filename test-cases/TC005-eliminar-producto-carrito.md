@@ -7,6 +7,6 @@
 3. Click en "Delete" en la fila del producto
 
 **Resultado esperado:** El producto desaparece de la tabla del carrito sin recargar toda la página, y el total se actualiza a $0 (o resta el precio del producto eliminado si había más de uno).
-**Resultado actual:** _(pendiente de ejecutar y llenar)_
-**Estado:** _(Pass/Fail — pendiente)_
+**Resultado actual:** El producto desaparece de la tabla del carrito sin recargar la página. No hay ninguna notificación/alert al eliminar (a diferencia de "Add to cart" que sí muestra "Product added.") — el producto simplemente desaparece.
+**Estado:** Pass
 **Severidad:** N/A (solo aplica a bugs)

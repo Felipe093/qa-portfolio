@@ -8,8 +8,8 @@
 4. Click en "Log in"
 
 **Resultado esperado:** El sistema rechaza el login y muestra un mensaje de error claro (ej. "Wrong password" o similar). El usuario NO queda autenticado y el menú superior sigue mostrando "Log in"/"Sign up".
-**Resultado actual:** _(pendiente de ejecutar y llenar)_
-**Estado:** _(Pass/Fail — pendiente)_
+**Resultado actual:** El sistema mostró el alert "Wrong password." y no autenticó al usuario. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/wrong_password.webp`
+**Estado:** Pass
 **Severidad:** N/A (solo aplica a bugs)
 
 **Nota de diseño (Equivalence Partitioning):** este caso cubre el grupo "credenciales inválidas — password incorrecto". No se repite con "username incorrecto" porque cae en el mismo grupo de equivalencia (login rechazado); ese caso se documenta solo si el sistema da un mensaje de error *diferente* que valga la pena distinguir.

@@ -8,8 +8,8 @@
 4. Click en "Log in"
 
 **Resultado esperado:** El sistema no procesa el login y muestra una validación indicando que los campos son obligatorios (o al menos no permite continuar sin datos).
-**Resultado actual:** _(pendiente de ejecutar y llenar)_
-**Estado:** _(Pass/Fail — pendiente)_
+**Resultado actual:** El sistema mostró el alert "Please fill out Username and Password." y no procesó el login. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/blank_user_password.webp`
+**Estado:** Pass
 **Severidad:** N/A (solo aplica a bugs)
 
 **Nota de diseño (Boundary Value Analysis):** caso límite del campo vacío — el valor "mínimo" posible de input. Complementa TC001 (input válido) y TC002 (input inválido pero presente).

@@ -9,8 +9,8 @@
 5. Ir a "Cart" (menú superior)
 
 **Resultado esperado:** El producto agregado aparece listado en la página del carrito, con nombre y precio correctos.
-**Resultado actual:** _(pendiente de ejecutar y llenar)_
-**Estado:** _(Pass/Fail — pendiente)_
+**Resultado actual:** El sistema mostró el alert "Product added." y el producto (Samsung galaxy s6, $360) apareció correctamente en el carrito. Evidencia: `FELIPEWEB/assets/qa_assets/demoblaze/add_product.webp`
+**Estado:** Pass
 **Severidad:** N/A (solo aplica a bugs)
 
 **Nota de diseño (State Transition):** primer paso del flujo carrito vacío → con producto → checkout, que se completa en TC010.
