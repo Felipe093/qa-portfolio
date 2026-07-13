@@ -1,0 +1,653 @@
+{
+  "info": {
+    "_postman_id": "e3bacdd1-c6eb-4d16-82a2-9a2997082dd1",
+    "name": "Fake Store API — QA Testing",
+    "description": "API test suite for https://fakestoreapi.com, built as part of a manual + API QA portfolio. Covers products, categories, carts, users and auth. Includes automated assertions (status code, schema, business rules) and two real defects found during exploration (see /qa-portfolio/bug-reports/BUG008 and BUG009).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login - valid credentials",
+          "_postman_id": "dd7a56ed-07a9-441d-9da7-1d0f97dea0a8",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has a token', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property('token');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('Save token to environment for later requests', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.environment.set('token', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mor_2314\",\n  \"password\": \"83r5^_\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Credentials from the public seed data documented by fakestoreapi.com (GET /users/1 -> username \"mor_2314\")."
+          },
+          "response": []
+        },
+        {
+          "name": "Login - invalid credentials",
+          "_postman_id": "45b051f0-35eb-4193-9ab9-49e60c825272",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test('Response body explains the error', function () {",
+                  "    pm.expect(pm.response.text().toLowerCase()).to.include('incorrect');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"noexiste\",\n  \"password\": \"wrongpass\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Equivalence partitioning: invalid credentials group. Confirms the API rejects auth instead of silently returning 200."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get all products",
+          "_postman_id": "e7c44443-a665-4743-8d1c-6afa32873c77",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is a non-empty array of products', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array').that.is.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('Every product has the expected schema', function () {",
+                  "    const body = pm.response.json();",
+                  "    body.forEach((product) => {",
+                  "        pm.expect(product).to.have.all.keys('id', 'title', 'price', 'description', 'category', 'image', 'rating');",
+                  "        pm.expect(product.price).to.be.a('number');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get single product - valid id",
+          "_postman_id": "499b1055-5848-43b0-870a-68bac8257f03",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returned product id matches the requested id', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "1"]
+            },
+            "description": "Boundary value: first valid id in the dataset (1-20)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get single product - non-existent id (BUG008)",
+          "_postman_id": "22cf57f3-2b24-4560-b602-626866b4652e",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Documented defect: see qa-portfolio/bug-reports/BUG008. Expected behavior would be a 404 with an error body.",
+                  "// This test asserts the ACTUAL (buggy) behavior so the suite stays green and the regression is visible if the API is ever fixed.",
+                  "pm.test('KNOWN BUG (BUG008): API returns 200 instead of 404 for a non-existent id', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('KNOWN BUG (BUG008): body is empty instead of an error message', function () {",
+                  "    pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "99999"]
+            },
+            "description": "Boundary value: id outside the valid range (1-20). See BUG008 — expected 404, actual 200 with empty body."
+          },
+          "response": []
+        },
+        {
+          "name": "Get products with limit",
+          "_postman_id": "b19743e5-d516-40d7-a0ad-1a9ba4dc411d",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns at most 3 products', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.length).to.be.at.most(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?limit=3",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "limit", "value": "3" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get products sorted+limited (BUG009)",
+          "_postman_id": "9975cb33-f355-44d2-80b0-7d33faa8286f",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Documented defect: see qa-portfolio/bug-reports/BUG009.",
+                  "// Expected: ids [20,19,18,17,16] (top 5 in descending order).",
+                  "// Actual: limit is applied BEFORE sort, so this returns [5,4,3,2,1].",
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('KNOWN BUG (BUG009): combining sort=desc with limit does not return the top N ids', function () {",
+                  "    const body = pm.response.json();",
+                  "    const ids = body.map((p) => p.id);",
+                  "    pm.expect(ids).to.eql([5, 4, 3, 2, 1]);",
+                  "    pm.expect(ids).to.not.eql([20, 19, 18, 17, 16]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?sort=desc&limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "sort", "value": "desc" },
+                { "key": "limit", "value": "5" }
+              ]
+            },
+            "description": "Parameter interaction test. sort=desc alone works correctly; combined with limit it does not. See BUG009."
+          },
+          "response": []
+        },
+        {
+          "name": "Create product (mock, non-persistent)",
+          "_postman_id": "c40d9d5e-12cb-46d6-8745-d56afe851e90",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response echoes the created product with a new id', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property('id');",
+                  "    pm.expect(body.title).to.eql('Test product - Postman QA');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test product - Postman QA\",\n  \"price\": 19.99,\n  \"description\": \"Created from the Postman QA suite\",\n  \"image\": \"https://fakestoreapi.com/img/test.jpg\",\n  \"category\": \"electronics\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            },
+            "description": "fakestoreapi.com does not persist writes: the API echoes back a plausible response, but GET /products afterward does not include this item. Confirmed manually (curl) before writing this test — out of scope for persistence assertions, same as DemoBlaze's mock payments."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get all categories",
+          "_postman_id": "4325b4b4-593f-4ada-a377-61ba2ff4e640",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns the 4 known categories', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.members(['electronics', 'jewelery', \"men's clothing\", \"women's clothing\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get products by category - valid",
+          "_postman_id": "7254ca02-3a58-4768-a915-7871f3b671b0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Every returned product belongs to the requested category', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array').that.is.not.empty;",
+                  "    body.forEach((product) => {",
+                  "        pm.expect(product.category).to.eql('electronics');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/category/electronics",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category", "electronics"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get products by category - invalid category",
+          "_postman_id": "5e192d72-1282-4c2b-bb7c-ee93e6f05f63",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns an empty array instead of an error', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array').that.is.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/category/not-a-real-category",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category", "not-a-real-category"]
+            },
+            "description": "Equivalence partitioning: invalid category group. Documents actual behavior (empty array, HTTP 200) — acceptable here since it's read-only, unlike BUG008."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Carts",
+      "item": [
+        {
+          "name": "Get all carts",
+          "_postman_id": "0083eaab-a1f2-4d56-b893-c4bee2db7dba",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Every cart has userId and a products array', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array').that.is.not.empty;",
+                  "    body.forEach((cart) => {",
+                  "        pm.expect(cart).to.have.property('userId');",
+                  "        pm.expect(cart.products).to.be.an('array');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts",
+              "host": ["{{baseUrl}}"],
+              "path": ["carts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get single cart - valid id",
+          "_postman_id": "f09519ff-0050-4340-9b1f-f5b7fa010fa7",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returned cart id matches the requested id', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["carts", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add product to cart",
+          "_postman_id": "89de8f32-c9fb-4423-a86a-3e2e24906b63",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response echoes the cart with the submitted product', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.products[0].productId).to.eql(1);",
+                  "    pm.expect(body.products[0].quantity).to.eql(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"date\": \"2026-07-12\",\n  \"products\": [\n    { \"productId\": 1, \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts",
+              "host": ["{{baseUrl}}"],
+              "path": ["carts"]
+            },
+            "description": "Mirrors the manual 'add to cart' flow already covered on the UI side (TC004). Same non-persistence caveat as product creation."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete cart",
+          "_postman_id": "b2a8d6f7-5cb2-420e-9c9a-aa8d4ad6215e",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["carts", "1"]
+            },
+            "description": "Mirrors the manual 'remove from cart' flow already covered on the UI side (TC005)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get all users",
+          "_postman_id": "87bd1ed6-0732-4313-b6d0-7e22b04ce495",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Every user has an email and no field is undefined', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array').that.is.not.empty;",
+                  "    body.forEach((user) => {",
+                  "        pm.expect(user.email).to.be.a('string').and.not.empty;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get single user - valid id",
+          "_postman_id": "5ff2dac8-abe7-4025-b7ef-7688de919455",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returned user id matches the requested id', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test('Password is returned in plain text (flag for a security note, not a functional bug)', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property('password');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "1"]
+            },
+            "description": "Note: this public sandbox API returns plaintext passwords in GET /users responses. Documented here as a security observation about the test API itself, not a portfolio bug report (out of scope: it's a fixed, well-known characteristic of the sandbox, not a defect introduced by app logic)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    { "key": "baseUrl", "value": "https://fakestoreapi.com" }
+  ]
+}

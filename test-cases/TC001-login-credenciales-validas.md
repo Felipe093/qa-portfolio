@@ -11,3 +11,5 @@
 **Actual result:** Login worked correctly — the top menu showed "Welcome fherrera0" and the "Cart"/"Log out" options in later screens (indirect evidence via cart screenshots).
 **Status:** Pass
 **Severity:** N/A (only applies to bugs)
+
+
